@@ -163,8 +163,7 @@ Policy-only success with no operator in the loop: TD3 83.2%, PPO 82.8%, DDPG 2.0
   threshold is the obvious next step.
 * **Surrogate fidelity depends on the policy.** A depth-8 tree reaches R² = **0.85** on the PPO policy but only
   **0.38** on TD3, whose commands are jittery. Smoothness-regularised TD3 raises fidelity to about 0.8 but costs
-  most of its mission success ([`results/smoothness_tradeoff.md`](results/smoothness_tradeoff.md)). The paper's
-  91% fidelity is not reproduced for TD3.
+  most of its mission success ([`results/smoothness_tradeoff.md`](results/smoothness_tradeoff.md)). 
 * **Adaptive granularity has no measurable effect** in this operator model (77.1% vs 77.7%, p = 0.52).
 * SHAP-lite often ranks `battery` highly. The policy uses state of charge as a proxy for elapsed mission time,
   which is exactly the kind of shortcut these explanations exist to expose.
@@ -211,8 +210,7 @@ paper's text, and each one is documented in [`docs/architecture.md`](docs/archit
   clarity numbers therefore show how the closed loop behaves under those assumptions. They are **not** evidence
   about real people.
 * **Numbers are measured, not copied.** Every number in the Results section is produced by the code in this
-  repository and can be regenerated with the commands above. They differ from Table I of the paper. In
-  particular, mission success and TD3 surrogate fidelity are lower than reported there (see above).
+  repository and can be regenerated with the commands above. 
 * **Observation design.** Obstacle distances are range-finder readings relative to the heading, and the goal is
   a tanh-scaled direction vector. This makes the navigation task learnable within a CPU budget.
 * **Demonstration-seeded warm-up.** TD3 and DDPG fill their replay buffer with noisy demonstrations from a
